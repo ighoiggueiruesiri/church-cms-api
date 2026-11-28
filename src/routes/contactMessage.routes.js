@@ -57,7 +57,7 @@ const { protect, authorize } = require('../middleware/user.middleware');
  *       500:
  *         description: Server Error
  */
-router.get('/', controller.getContactMessages);
+router.get('/', protect, authorize('admin', 'editor'), controller.getContactMessages);
 
 /**
  * @swagger
@@ -84,7 +84,7 @@ router.get('/', controller.getContactMessages);
  *       500:
  *         description: Server Error
  */
-router.get('/:id', validateObjectId, controller.getContactMessageById);
+router.get('/:id', protect, authorize('admin', 'editor'), validateObjectId, controller.getContactMessageById);
 
 /**
  * @swagger

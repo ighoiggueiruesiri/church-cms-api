@@ -57,7 +57,7 @@ const { protect, authorize } = require('../middleware/user.middleware');
  *       500:
  *         description: Server Error
  */
-router.get('/', controller.getPrayerRequests);
+router.get('/', protect, authorize('admin', 'editor'), controller.getPrayerRequests);
 
 /**
  * @swagger
@@ -84,7 +84,7 @@ router.get('/', controller.getPrayerRequests);
  *       500:
  *         description: Server Error
  */
-router.get('/:id', validateObjectId, controller.getPrayerRequestById);
+router.get('/:id', protect, authorize('admin', 'editor'), validateObjectId, controller.getPrayerRequestById);
 
 /**
  * @swagger

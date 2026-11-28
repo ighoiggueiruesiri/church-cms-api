@@ -42,7 +42,7 @@ const { protect, authorize } = require('../middleware/user.middleware');
  *       200: { description: Successfully retrieved feedback }
  *       500: { description: Server Error }
  */
-router.get('/', controller.getRestroomFeedback);
+router.get('/', protect, authorize('admin', 'editor'), controller.getRestroomFeedback);
 
 /**
  * @swagger
@@ -54,7 +54,7 @@ router.get('/', controller.getRestroomFeedback);
  *       200: { description: Summary stats }
  *       500: { description: Server Error }
  */
-router.get('/summary', controller.getRestroomFeedbackSummary);
+router.get('/summary', protect, authorize('admin', 'editor'), controller.getRestroomFeedbackSummary);
 
 /**
  * @swagger
@@ -72,7 +72,7 @@ router.get('/summary', controller.getRestroomFeedbackSummary);
  *       404: { description: Not found }
  *       500: { description: Server Error }
  */
-router.get('/:id', validateObjectId, controller.getRestroomFeedbackById);
+router.get('/:id', protect, authorize('admin', 'editor'), validateObjectId, controller.getRestroomFeedbackById);
 
 /**
  * @swagger

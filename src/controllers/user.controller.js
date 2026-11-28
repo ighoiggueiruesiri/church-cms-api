@@ -3,12 +3,28 @@ const { registerDTO, loginDTO, updateUserDTO } = require('../dtos/user.dto');
 const { success, error } = require('../utils/response');
 const { logger } = require('../config/logger');
 const { stripEmptyStrings } = require('../utils/stripEmptyStrings');
+const jwt = require('jsonwebtoken');
+
+// Only a logged-in admin may choose a role when registering someone.
+// Public sign-ups are always created as 'user'.
+const isAdminRequest = (req) => {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ') || !process.env.JWT_SECRET) return false;
+  try {
+    return jwt.verify(header.split(' ')[1], process.env.JWT_SECRET).role === 'admin';
+  } catch {
+    return false;
+  }
+};
 
 exports.register = async (req, res, next) => {
   try {
     logger.info('User registration attempt', { email: req.body.email });
 
     const validatedData = registerDTO.parse(stripEmptyStrings(req.body));
+    if (!isAdminRequest(req)) {
+      validatedData.role = 'user';
+    }
     const result = await AuthService.register(validatedData);
 
     logger.info('User registered successfully', { userId: result.user._id });
